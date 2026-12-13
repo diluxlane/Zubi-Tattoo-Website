@@ -27,8 +27,6 @@
     if(document.hidden||(a&&performance.now()-a<2500)){chk(3000);return;}D.classList.remove('ld-wait');var l=document.getElementById('ld');if(l)l.remove();},ms);})(12000);
 })();
 </script>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Crect%20width=%22100%22%20height=%22100%22%20rx=%2222%22%20fill=%22%230C0C0C%22/%3E%3Cg%20transform=%22translate%2812%2012%29%20scale%28.76%29%22%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%23E9E4DD%22%20d=%22M16%206L37%2029C45%2027%2055%2027%2063%2029L84%206C89%2022%2089%2034%2087%2043C91%2049%2095%2056%2097%2065L89.5%2062.5C88%2080%2070%2092%2050%2092C30%2092%2012%2080%2010.5%2062.5L3%2065C5%2056%209%2049%2013%2043C11%2034%2011%2022%2016%206ZM21%2018L30%2030L22%2035ZM79%2018L70%2030L78%2035ZM23%2050C31%2048.5%2039%2051%2045.5%2055.5C39%2060%2028%2058.5%2023%2050ZM77%2050C69%2048.5%2061%2051%2054.5%2055.5C61%2060%2072%2058.5%2077%2050ZM46.8%2065.5H53.2L50%2069.2ZM42.6%2073.2L45.6%2084.5L48.2%2074.2ZM51.8%2074.2L54.4%2084.5L57.4%2073.2Z%22/%3E%3Cpath%20fill=%22%23E9E4DD%22%20d=%22M35.6%2050.5C34.5%2053%2034.5%2056.5%2035.6%2059C36.7%2056.5%2036.7%2053%2035.6%2050.5ZM64.4%2050.5C63.3%2053%2063.3%2056.5%2064.4%2059C65.5%2056.5%2065.5%2053%2064.4%2050.5Z%22/%3E%3C/g%3E%3C/svg%3E">
 <title>ZUBI Tattoo · Tattoo studio in Poznań · fine line and blackwork</title>
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -136,6 +134,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .credits a:hover b,.credits a:focus-visible b{text-decoration:underline}
 .credits .zb-i{justify-self:start;width:24px;height:24px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 12px/1 var(--f-body);color:var(--dark-mut);box-shadow:inset 0 0 0 1px currentColor;text-decoration:none}
 .credits .zb-i:hover,.credits .zb-i:focus-visible{color:var(--dark)}
+.ad-demo{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font:500 13px/1.5 var(--f-body);color:var(--ink)}
+.ad-demo b{font-weight:600}
+.ad-demo button{flex:0 0 auto;font:600 12px var(--f-body);letter-spacing:.02em;color:var(--ink);padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 
 /* liquid glass */
 .g{position:relative;backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.3);transition:background .35s,box-shadow .35s;overflow:hidden}
@@ -1228,6 +1229,7 @@ div.info{padding:14px 16px;border:1px solid rgba(233,228,221,.16);border-radius:
 <div class="sheet admin" id="admin" hidden role="dialog" aria-modal="true" data-i18n-aria="panel">
   <div class="in ad-in">
     <div class="sheet-top"><h2 class="pf" style="font-size:30px" data-i18n="panel">Studio panel</h2><button class="close g" data-close data-i18n-aria="close">✕</button></div>
+    <p class="ad-demo"><span><b>Demo panel.</b> Edit the studio's content and the page updates live. Nothing is saved to a server.</span><button type="button" id="adReset">Reset demo data</button></p>
     <div class="tabs" id="adTabs" role="tablist"></div>
     <div id="adBody"></div>
   </div>
@@ -1242,7 +1244,7 @@ div.info{padding:14px 16px;border:1px solid rgba(233,228,221,.16);border-radius:
 <h3>Copyright</h3>
 <p>© 2026 Zyberlane. Site design and build by Zyberlane.</p>
 <h3>Privacy</h3>
-<p>No accounts and no cookies on this site. If the studio panel is connected, anonymous page-view counters are stored without cookies or identifiers.</p>
+<p>No accounts, no cookies and no analytics. The studio panel is a front-end demo: anything you change there stays in this page for the session and is never sent anywhere.</p>
 </article></div></div>
 
 <div class="sheet" id="privacy" hidden role="dialog" aria-modal="true" data-i18n-aria="privL"><div class="in"><div class="sheet-top"><span class="brand">Zubi</span><button class="close g" data-close data-i18n-aria="close">✕</button></div><article class="legal" id="privBody"></article></div></div>
@@ -1275,11 +1277,32 @@ const X={"en":{"tgConnect":"Telegram notifications","tgConnectD":"The studio bot
 S.key=null;try{S.key=sessionStorage.getItem('zubi-admin')}catch(e){}
 S.live=false;S.bot=null;S.tg={};S.links={};S.botToken=false;
 S.downloads={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};
-async function api(path,opt){opt=opt||{};const h={'Content-Type':'application/json'};if(opt.admin)h['x-admin-key']=S.key||'';
-  const r=await fetch('/api/'+path,{method:opt.body?'POST':'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'});
-  let j={};try{j=await r.json();}catch(e){}
-  if(!r.ok){const e=new Error(j.error||('http'+r.status));e.code=j.error;e.status=r.status;throw e;}return j;}
-function adm(op,data){return api('admin',{admin:true,body:Object.assign({op:op},data||{})});}
+/* ---------- demo data layer: everything lives in this page, nothing is sent to a server ---------- */
+const DEMO={content:clone(DEF.content),artists:clone(DEF.artists),works:clone(DEF.works),flash:[],bookings:[]};
+function demoUpsert(list,id,data){const i=list.findIndex(x=>x.id===id);const o=Object.assign({},data,{id:id});if(i<0)list.push(o);else list[i]=o;return o;}
+function demoAdmin(op,data){data=data||{};
+  if(op==='list')return{items:DEMO.bookings.slice(),tg:{},links:{},bot:null,botToken:false};
+  if(op==='login')return{botToken:false};
+  if(op==='content'){if(data.content)DEMO.content=Object.assign(DEMO.content,data.content);return{ok:true};}
+  if(op==='artist'){demoUpsert(DEMO.artists,data.id,data.data);return{ok:true};}
+  if(op==='artistDel'){DEMO.artists=DEMO.artists.filter(x=>x.id!==data.id);return{ok:true};}
+  if(op==='work'){demoUpsert(DEMO.works,data.id,data.data);return{ok:true};}
+  if(op==='workDel'){DEMO.works=DEMO.works.filter(x=>x.id!==data.id);return{ok:true};}
+  if(op==='flash'){demoUpsert(DEMO.flash,data.id,data.data);return{ok:true};}
+  if(op==='flashDel'){DEMO.flash=DEMO.flash.filter(x=>x.id!==data.id);return{ok:true};}
+  if(op==='restore'){const d=data.data||{};if(d.content)DEMO.content=Object.assign(clone(DEF.content),d.content);if(Array.isArray(d.artists))DEMO.artists=d.artists.slice();if(Array.isArray(d.works))DEMO.works=d.works.slice();DEMO.flash=Array.isArray(d.flash)?d.flash.slice():[];
+    return{artists:DEMO.artists.length,works:DEMO.works.length,flash:DEMO.flash.length};}
+  if(op==='readSite'){const e=new Error('demo');e.code='demo';throw e;}
+  if(op==='confirm'||op==='cancel'){const b=DEMO.bookings.find(x=>x.id===data.id);if(b)b.status=op==='confirm'?'confirmed':'cancelled';return{ok:true};}
+  return{ok:true};}
+async function api(path,opt){
+  if(path==='state')return{content:DEMO.content,artists:DEMO.artists,works:DEMO.works,flash:DEMO.flash,slots:[],bot:null,live:true};
+  if(path==='admin'){const b=(opt&&opt.body)||{};return demoAdmin(b.op,b);}
+  if(path==='book'){const b=(opt&&opt.body)||{};const it=Object.assign({id:'demo'+uidv(),t:'demo',status:'new',created:Date.now()},b);DEMO.bookings.push(it);return{id:it.id,t:it.t};}
+  if(path.indexOf('booking')===0)return{items:DEMO.bookings.slice()};
+  return{};}
+function adm(op,data){return api('admin',{body:Object.assign({op:op},data||{})});}
+S.admin=true;
 function myKeys(){try{return JSON.parse(localStorage.getItem('zubi-my')||'[]');}catch(e){return[];}}
 function addKey(k){const l=myKeys().filter(x=>x!==k);l.push(k);try{localStorage.setItem('zubi-my',JSON.stringify(l.slice(-30)));}catch(e){}}
 function tgClientLink(it){const p=String(it.key||'').split('.');return S.bot&&p[0]&&p[1]?'https://t.me/'+S.bot+'?start=c-'+p[0]+'-'+p[1].slice(0,10):'';}
@@ -1298,7 +1321,7 @@ function tx(k,lang){lang=lang||S.lang;const c=S.content.texts&&S.content.texts[l
 function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);}
 function loc(o,lang){lang=lang||S.lang;if(!o)return'';if(typeof o==='string')return o;return o[lang]||'';}
 function lv(v,lang){return typeof v==='string'?v:((v&&v[lang])||'');}
-function src(m){if(!m)return'';if(m.url)return m.url;if(m.asset)return /^https?:/.test(m.asset)?m.asset:'/_blob/'+m.asset;return m.src||'';}
+function src(m){if(!m)return'';if(m.url)return m.url;if(m.asset)return /^(https?:|blob:|data:)/.test(m.asset)?m.asset:'/_blob/'+m.asset;return m.src||'';}
 function nl(s){return esc(s).replace(/\n|&lt;br&gt;/g,'<br>');}
 function ds(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
 function pd(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
@@ -1527,7 +1550,7 @@ function renderMine(){
 function ask(text,yes,onYes){const d=$('#ask');$('#askText').textContent=text;$('#askYes').textContent=yes;$('#askNo').textContent=tx('keep');d.hidden=false;$('#askYes').onclick=()=>{d.hidden=true;onYes();};$('#askNo').onclick=()=>{d.hidden=true;};$('#askNo').focus();}
 
 /* ---------- admin ---------- */
-let AD={tab:'stats',flt:'new',art:'',editLang:'pl',showAll:false,schedArt:null};
+let AD={tab:'artists',flt:'new',art:'',editLang:'en',showAll:false,schedArt:null};
 function msgFor(it,kind){const a=artist(it.artistId);return fmt(DEF.msg[kind],{name:it.name,date:dLong(it.date,it.clang),time:it.time,artist:a?a.name:''});}
 function clientLink(it,text){const v=String(it.contact||'').trim();const enc=encodeURIComponent(text||'');
   switch(it.method){case'whatsapp':return'https://wa.me/'+digits(v)+(text?'?text='+enc:'');case'telegram':return /^@?[A-Za-z]/.test(v)?'https://t.me/'+v.replace(/^@/,''):'https://t.me/+'+digits(v);case'instagram':return'https://ig.me/m/'+v.replace(/^@/,'');default:return'';}}
@@ -1539,7 +1562,7 @@ function adminBookings(){
   if(AD.flt==='new')list=list.filter(x=>x.status==='new');else if(AD.flt==='upcoming')list=list.filter(x=>x.status!=='cancelled'&&startsIn(x)>-3600e3);
   list.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const nNew=S.all.filter(x=>x.status==='new').length;
-  let h=(S.live?'':'<p class="err">'+esc(tx('noRedis'))+'</p>')+botBlock()+'<div class="ad-filters"><div class="chips">'+[['new',tx('fltNew')+(nNew?' · '+nNew:'')],['upcoming',tx('fltUpcoming')],['all',tx('fltAll')]].map(f=>'<button class="chipb" data-flt="'+f[0]+'" aria-checked="'+(AD.flt===f[0])+'">'+esc(f[1])+'</button>').join('')+'</div><select id="adArt"><option value="">'+esc(tx('allArtists'))+'</option>'+sortedArtists().map(a=>'<option value="'+esc(a.id)+'"'+(AD.art===a.id?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</select></div>';
+  let h='<div class="ad-filters"><div class="chips">'+[['new',tx('fltNew')+(nNew?' · '+nNew:'')],['upcoming',tx('fltUpcoming')],['all',tx('fltAll')]].map(f=>'<button class="chipb" data-flt="'+f[0]+'" aria-checked="'+(AD.flt===f[0])+'">'+esc(f[1])+'</button>').join('')+'</div><select id="adArt"><option value="">'+esc(tx('allArtists'))+'</option>'+sortedArtists().map(a=>'<option value="'+esc(a.id)+'"'+(AD.art===a.id?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</select></div>';
   if(!list.length)return h+'<p class="mut">'+esc(tx('empty'))+'</p>';
   let lastDay='';
   return h+list.map(it=>{const a=artist(it.artistId);let dh='';if(it.date!==lastDay){lastDay=it.date;const cnt=list.filter(x=>x.date===it.date).length;dh='<div class="dayhead"><span>'+esc(rel(it.date))+'</span><span>'+cnt+'</span></div>';}
@@ -1559,7 +1582,7 @@ function adminHours(){
   h+=order.map(i=>{const r=((a.schedule||{})[String(i)]||[])[0];const on=!!r;return '<div class="wrow"><label class="check"><input type="checkbox" data-sch-on="'+i+'"'+(on?' checked':'')+'><span>'+esc(dayName(i))+'</span></label><div class="times">'+hourSel('data-sch-from',i,r?r[0]:'11:00',on)+'<span>–</span>'+hourSel('data-sch-to',i,r?r[1]:'19:00',on)+'</div></div>';}).join('');
   h+='</div><button class="btn btn-line btn-sm" data-sch-copy>'+esc(tx('copyDays'))+'</button><h3 class="ad-h">'+esc(tx('daysOff'))+'</h3><div class="row-btns"><input type="date" id="offDate" min="'+ds(new Date())+'"><button class="btn btn-line btn-sm" data-off-add>'+esc(tx('add'))+'</button></div><div class="chips">'+(a.daysOff||[]).slice().sort().map(d=>'<button class="chipb" data-off-del="'+d+'">'+esc(dLong(d))+' ✕</button>').join('')+'</div><div class="bk-actions"><button class="btn btn-fill" data-sch-save>'+esc(tx('save'))+'</button></div>';
   return h;}
-function langTabs(id){return '<div class="chips" role="radiogroup" aria-label="'+esc(tx('editLang'))+'">'+LANGS.map(l=>'<button class="chipb" role="radio" data-'+id+'="'+l+'" aria-checked="'+(AD.editLang===l)+'">'+CODES[l]+'</button>').join('')+'</div>';}
+function langTabs(id){return '';}
 function adminArtists(){
   const el=AD.editLang;
   return '<div class="ad-filters"><span class="mut">'+esc(tx('editLang'))+'</span>'+langTabs('elang')+'</div>'+sortedArtists().map((a,i,arr)=>'<article class="bcard ed" data-art="'+esc(a.id)+'"><div class="ed-top"><span class="av'+(a.photo?' has':'')+'"'+avatarStyle(a)+'></span><label class="upl btn btn-line btn-sm">'+esc(tx('changePhoto'))+'<input type="file" accept="image/*" data-art-photo="'+esc(a.id)+'" hidden></label><div class="ord"><button class="mini" data-art-up="'+esc(a.id)+'" '+(i?'':'disabled')+' aria-label="'+esc(tx('up'))+'">↑</button><button class="mini" data-art-down="'+esc(a.id)+'" '+(i<arr.length-1?'':'disabled')+' aria-label="'+esc(tx('down'))+'">↓</button></div></div>'+
@@ -1588,7 +1611,7 @@ function renderAdmin(){
     $('#adLogin').addEventListener('submit',async e=>{e.preventDefault();S.key=$('#adPass').value;try{const l=await adm('login');S.botToken=!!l.botToken;try{sessionStorage.setItem('zubi-admin',S.key)}catch(_){}S.admin=true;AD.err='';await loadAdmin();renderAll();renderAdmin();}catch(err){S.key=null;AD.err=err.code==='no_password'?tx('noPass'):tx('badPass');renderAdmin();}});
     setTimeout(()=>{const p=$('#adPass');if(p)p.focus();},60);return;}
   const nNew=S.all.filter(x=>x.status==='new').length;
-  const tabs=[['stats',tx('tStats')],['artists',tx('tArtists')],['works',tx('tWorks')],['flash',tx('tFlash')],['texts',tx('tTexts')],['contacts',tx('tContacts')],['backup',tx('tBackup')]];
+  const tabs=[['artists',tx('tArtists')],['works',tx('tWorks')],['flash',tx('tFlash')],['texts',tx('tTexts')],['contacts',tx('tContacts')],['bookings','Bookings']];
   $('#adTabs').innerHTML=tabs.map(t=>'<button role="tab" class="tab" data-tab="'+t[0]+'" aria-selected="'+(AD.tab===t[0])+'">'+esc(t[1])+'</button>').join('');
   const act=document.activeElement&&body.contains(document.activeElement)?document.activeElement.getAttribute('data-tk')||document.activeElement.getAttribute('data-f'):null;
   body.innerHTML=({stats:adminStats,bookings:adminBookings,hours:adminHours,artists:adminArtists,works:adminWorks,flash:adminFlash,texts:adminTexts,contacts:adminContacts,backup:adminBackup})[AD.tab]();}
@@ -1599,7 +1622,7 @@ async function saveWork(id,data){await adm('work',{id:id,data:data});await loadS
 async function saveContent(next){await adm('content',{content:next});await loadState();}
 function shrink(file){return new Promise(res=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const max=2000;const w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));if(k===1&&file.size<1.5e6){URL.revokeObjectURL(u);return res(file);}const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',0.86);};img.onerror=()=>{URL.revokeObjectURL(u);res(file);};img.src=u;});}
 async function upload(file){let f=file;if(/^image\/(jpeg|png|webp)$/.test(file.type))f=await shrink(file);if(f.size>4.3*1024*1024){toast(tx('uploadErr')+' (max 4 MB)');throw new Error('too_big');}
-  const r=await fetch('/api/upload',{method:'POST',headers:{'x-admin-key':S.key||'','content-type':f.type||file.type,'x-filename':encodeURIComponent(file.name||'file')},body:f});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'upload');return j.url;}
+  return URL.createObjectURL(f);}
 async function swapOrder(coll,list,id,dir){const i=list.findIndex(x=>x.id===id);const j=i+dir;if(i<0||j<0||j>=list.length)return;const a=clone(list[i]),b=clone(list[j]);const oa=a.order||i+1,ob=b.order||j+1;a.order=ob;b.order=oa===ob?ob+1:oa;const op=coll==='artists'?'artist':'work';await adm(op,{id:a.id,data:a});await adm(op,{id:b.id,data:b});await loadState();}
 
 /* ---------- events ---------- */
@@ -1774,7 +1797,8 @@ function renderPrivacy(){const src=String(tx('privacy')||'');const out=[];let fi
     if(line.startsWith('## ')){out.push(first?'<h2 class="pf">'+esc(line.slice(3))+'</h2>':'<h3>'+esc(line.slice(3))+'</h3>');first=false;}
     else out.push('<p>'+esc(line).replace(/\b(uodo\.gov\.pl)\b/,'<a href="https://uodo.gov.pl" target="_blank" rel="noopener">$1</a>')+'</p>');});});
   $('#privBody').innerHTML=out.join('');}
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-credits]');if(c){e.preventDefault();openSheet('#credits',c);return;}
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#adReset');if(r){e.preventDefault();DEMO.content=clone(DEF.content);DEMO.artists=clone(DEF.artists);DEMO.works=clone(DEF.works);DEMO.flash=[];DEMO.bookings=[];S.content=clone(DEF.content);S.artists=clone(DEF.artists);S.works=clone(DEF.works);S.flash=[];S.all=[];S.mine=[];renderAll();renderAdmin();toast('Demo data reset');return;}
+  const c=e.target.closest&&e.target.closest('[data-credits]');if(c){e.preventDefault();openSheet('#credits',c);return;}
   const t=e.target.closest&&e.target.closest('[data-privacy]');if(!t)return;e.preventDefault();['#menu'].forEach(s=>{if(!$(s).hidden)closeSheet(s);});renderPrivacy();openSheet('#privacy',t);});
 {const _at2=applyTexts;applyTexts=function(){_at2();fixOrphans();if(!$('#privacy').hidden)renderPrivacy();};}
 /* ---------- v10: anonymous statistics + click heatmap (no cookies, no IDs) ---------- */
@@ -1805,7 +1829,7 @@ function stKey(t){const a=t&&t.closest&&t.closest('a,button,summary,label,input,
   function flush(){if(stOff())return;tick();const t=Math.round(vis/1000);vis=0;
     const p={d:stDev()};if(pv===1){p.pv=1;p.l=S.lang;p.r=stRef();pv=2;}
     if(t>0)p.t=Math.min(t,1800);if(Q.s.size)p.s=[...Q.s];if(Q.c.length)p.c=Q.c.splice(0,40);if(Q.rg.length)p.rg=Q.rg.splice(0,5);Q.s.clear();
-    if(Object.keys(p).length<2)return;try{navigator.sendBeacon('/api/stats',new Blob([JSON.stringify(p)],{type:'application/json'}));}catch(_){}}
+    if(Object.keys(p).length<2)return;}
   function start(){if(stOff()||document.prerendering)return;pv=1;flush();
     if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target.dataset.sts;if(!s||seen.has(s))return;
       if(e.intersectionRatio>=.3||e.intersectionRect.height>=innerHeight*.35){seen.add(s);Q.s.add(s);}}),{threshold:[0,.3,.6]});
@@ -2109,7 +2133,7 @@ async function loadMine(){const k=myKeys();if(!k.length){S.mine=[];return;}
 function applyAdmin(r){S.tg=r.tg||{};S.links=r.links||{};if(r.bot)S.bot=r.bot;S.botToken=!!r.botToken;
   const known=new Set(S.all.map(x=>x.id));const items=r.items||[];const fresh=S._adLoaded?items.filter(x=>!known.has(x.id)&&x.status==='new'):[];
   S.all=[];S._adLoaded=true;if(fresh.length)toast(tx('newToast')+': '+fresh[0].name+', '+dLong(fresh[0].date)+' '+fresh[0].time);}
-async function loadAdmin(){if(!S.key)return;
+async function loadAdmin(){if(!S.admin)return;
   try{const r=await adm('list');S.admin=true;applyAdmin(r);renderMenuExtras();if(!$('#admin').hidden&&!editingAdmin())renderAdmin();}
   catch(e){if(e.status===401){S.admin=false;S.key=null;try{sessionStorage.removeItem('zubi-admin')}catch(_){}}
     else if(e.code==='no_redis'){S.admin=true;S.live=false;try{const l=await adm('login');S.botToken=!!l.botToken;}catch(_){}}
