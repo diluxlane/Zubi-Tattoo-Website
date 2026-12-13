@@ -1519,7 +1519,7 @@ function renderBk(){
     '<div class="bk-actions stick"><button type="button" class="btn btn-line" data-bk-back>'+esc(tx('back'))+'</button><button type="submit" class="btn btn-fill" '+(B.busy?'disabled':'')+'>'+esc(B.busy?tx('sending'):tx('confirmBk'))+'</button></div></form>';}
   else if(B.step===5){h='<div class="done"><div class="done-mark" aria-hidden="true">✓</div><h2 class="pf">'+esc(tx('doneTitle'))+'</h2><p>'+esc(tx('doneText'))+'</p><div class="sum">'+esc(a?a.name:'')+' · '+esc(tx(B.svc==='session'?'svcSession':'svcConsult'))+'<br>'+esc(dLong(B.date))+', '+esc(B.time)+'</div>'+(S.bot&&B.key?'<a class="btn btn-fill tg-cta" target="_blank" rel="noopener" href="'+esc(tgClientLink({key:B.key}))+'">'+esc(tx('tgConnect'))+' ↗</a><p class="mut small">'+esc(tx('tgConnectD'))+'</p>':'')+
   '<h3 class="ad-h">'+esc(tx('nextSteps'))+'</h3><ol class="steps-next"><li><b>1</b><span>'+esc(tx('ns1'))+'</span></li><li><b>2</b><span>'+esc(fmt(tx('ns2'),{m:METHODS[B.method]||'',c:B.contact}))+'</span></li><li><b>3</b><span>'+esc(tx('ns3'))+'</span></li></ol>'+
-  (S.downloads?'<button class="btn btn-line" data-ics>'+esc(tx('addCal'))+'</button>':'')+
+  ''+
   '<div class="bk-actions"><button class="btn btn-line" data-close-bk>'+esc(tx('toSite'))+'</button><button class="btn btn-fill" data-open-mine>'+esc(tx('toMine'))+'</button></div></div>';}
   body.innerHTML=h;
   const f=$('#bkForm');if(f){f.addEventListener('input',()=>{B.name=$('#bkName').value;B.contact=$('#bkContact').value;B.idea=$('#bkIdea').value;B.clang=$('#bkLang').value;B.consent=$('#bkConsent').checked;if(B.err){B.err='';const e=f.querySelector('.err');if(e)e.remove();}});
@@ -1649,7 +1649,7 @@ document.addEventListener('click',async e=>{
   if(d.closeBk!==undefined){closeSheet('#booking');return;}
   if(d.pickAny!==undefined){let best=null;for(const x of bookable()){const n=nearest(x,'consult');if(n&&(!best||(n.date+n.time)<(best.n.date+best.n.time)))best={x,n};}if(best){B.artistId=best.x.id;B.step=2;B.date=null;B.time=null;renderBk();}else toast(tx('noFree'));return;}
   if(d.goto){const g=Number(d.goto);B.step=g;if(g<=2){B.date=null;B.time=null;}renderBk();return;}
-  if(d.ics!==undefined){icsSave(B);return;}
+  
   if(d.pickArtist){B.artistId=d.pickArtist;B.date=null;B.time=null;B.step=2;renderBk();return;}
   if(d.pickSvc){B.svc=d.pickSvc;B.date=null;B.time=null;B.step=3;renderBk();return;}
   if(d.bkBack!==undefined){B.err='';B.step=Math.max(1,B.step-1);if(B.step===1&&bookable().length===1)B.step=2;renderBk();return;}
