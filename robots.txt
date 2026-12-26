@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://zubi-tattoo-website-zyberlane.vercel.app/sitemap.xml
+Disallow: /credits.html
